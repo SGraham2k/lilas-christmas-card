@@ -163,12 +163,12 @@
 
     // Sequence: show → open → read → close
     var READ = 10000;
-    requestAnimationFrame(function () { ov.classList.add('show'); });
+    setTimeout(function () { ov.classList.add('show'); }, 30);
     later(function () {
       ov.classList.add('open');
       play(); // plays if the browser allows; otherwise the speaker button pulses
       bar.style.transition = 'transform ' + (READ / 1000) + 's linear';
-      requestAnimationFrame(function () { bar.style.transform = 'scaleX(1)'; });
+      setTimeout(function () { bar.style.transform = 'scaleX(1)'; }, 30);
     }, 1800);
     later(close, 1800 + 1100 + READ);
   }
